@@ -79,6 +79,8 @@ vim.opt.listchars = {
 
 -- Folds
 vim.opt.foldmethod = "manual" -- Folds are created manually
+-- vim.opt.foldmethod = "marker" -- Folds are determined by Marker i.e. {{{,}}}
+-- vim.opt.foldmethod = "expr" -- Folds are determined by expression
 vim.opt.foldtext = ""
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldcolumn = "1" -- Always show foldcolumn

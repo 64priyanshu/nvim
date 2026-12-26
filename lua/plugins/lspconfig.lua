@@ -92,6 +92,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		-- Disable semantic tokens
 		client.server_capabilities.semanticTokensProvider = nil
 
+		-- Enable LSP folding if supported
+		if client:supports_method("textDocument/foldingRange") then
+			local win = vim.api.nvim_get_current_win()
+			vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+		end
+
 		-- Inlay Hints
 		if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, bufnr) then
 			vim.keymap.set("n", "grh", function()
